@@ -77,58 +77,60 @@ Posteriormente, ya con los datos de la imagen de entrada guardados en escala de 
     long sumaTemp;
     int i,k,r,c;
 ```
-Ahora, comienza el verdadero procesamiento. Hay dos ciclos for anidados que simulan recorrer la imagen pixel en pixel como una cuadrícula. Si el pixel está dentro de los límites (la máscara se puede aplicar a tal pixel sin salirse) se realizará el cálculo del valor de ese pixel para la imagen de salida, es decir, con el blurring. Esto se hace con varios ciclos for y el apuntador `arriba_seguidor`. El apuntador `ptr_imagen_temp` es el que va indicando en qué pixel se está actualmente. En otro espacio de la memoria (a donde apunta `ptr_output_temp`), se guardarán los valores de los pixeles ya procesados:
+Ahora, comienza el verdadero procesamiento. Hay dos ciclos for anidados que simulan recorrer la imagen pixel en pixel como una cuadrícula. Si el pixel está dentro de los límites (la máscara se puede aplicar a tal pixel sin salirse) se realizará el cálculo del valor de ese pixel para la imagen de salida, es decir, con el blurring. Esto se hace con varios ciclos for y el apuntador `arriba_seguidor`. El apuntador `ptr_imagen_temp` es el que va indicando en qué pixel se está actualmente. En otro espacio de la memoria (a donde apunta `ptr_output_temp`), se guardarán los valores de los pixeles ya procesados. Se usa `#pragma omp for schedule(dynamic)` para la paralelización:
 ```c
     printf("Voy a llenar output_temp\n");
-    for(int row=0; row<alto; row++){
-        for(int col=0; col<ancho; col++){
-            if( (borde<=col) && (col<(ancho-borde)) && (borde<=row) && (row<(alto-borde)) ){   
-                
-                for(i=0; i<borde; i++){         //me paro en medio hasta arriba
-                    arriba_seguidor = ptr_imagen_temp - ancho;
-                }
-
-                for(k=0; k<borde; k++){         //me paro en la esquina superior izquierda
-                    arriba_seguidor--;
-                }
-
-                sumaTemp = 0;
-                for(r=0; r<MASK_SIZE; r++){         //sumo todos los valores de la ventana
-                    for(c=0; c<MASK_SIZE; c++){
-                        sumaTemp = sumaTemp + *arriba_seguidor;
-                        arriba_seguidor++;
+    #pragma omp parallel
+    {
+        #pragma omp for schedule(dynamic)
+        for(int row=0; row<alto; row++){
+            for(int col=0; col<ancho; col++){
+                if( (borde<=col) && (col<(ancho-borde)) && (borde<=row) && (row<(alto-borde)) ){   
+                    
+                    for(i=0; i<borde; i++){         //me paro en medio hasta arriba
+                        arriba_seguidor = ptr_imagen_temp - ancho;
                     }
-                    arriba_seguidor--;
-                    arriba_seguidor = arriba_seguidor + ancho - (MASK_SIZE-1);
+
+                    for(k=0; k<borde; k++){         //me paro en la esquina superior izquierda
+                        arriba_seguidor--;
+                    }
+
+                    sumaTemp = 0;
+                    for(r=0; r<MASK_SIZE; r++){         //sumo todos los valores de la ventana
+                        for(c=0; c<MASK_SIZE; c++){
+                            sumaTemp = sumaTemp + *arriba_seguidor;
+                            arriba_seguidor++;
+                        }
+                        arriba_seguidor--;
+                        arriba_seguidor = arriba_seguidor + ancho - (MASK_SIZE-1);
+                    }
+
+                    arriba_seguidor = ptr_imagen_temp;
+                    valor_pixel = sumaTemp/(MASK_SIZE*MASK_SIZE);
+
+                    *ptr_output_temp = valor_pixel;
+
+                    ptr_imagen_temp++;
+                    ptr_output_temp++;
+                    arriba_seguidor++;
+
                 }
+                else{              
+                    *ptr_output_temp = *ptr_imagen_temp;
+                    ptr_imagen_temp++;
+                    ptr_output_temp++;
 
-                arriba_seguidor = ptr_imagen_temp;
-                valor_pixel = sumaTemp/(MASK_SIZE*MASK_SIZE);
-
-                *ptr_output_temp = valor_pixel;
-
-                ptr_imagen_temp++;
-                ptr_output_temp++;
-                arriba_seguidor++;
-
-            }
-            else{              
-                *ptr_output_temp = *ptr_imagen_temp;
-                ptr_imagen_temp++;
-                ptr_output_temp++;
-
-                arriba_seguidor++;
+                    arriba_seguidor++;
+                }
             }
         }
     }
 ```
-Cuando acaba el procesamiento, continúa la sección en donde, con ayuda de dos ciclos for anidados, se obtienen los valores de los pixeles procesados almacenados en memoria y se usan para generar la imagen de salida. Se usa `#pragma omp for schedule(dynamic)` para la paralelización:
+Cuando acaba el procesamiento, continúa la sección en donde, con ayuda de dos ciclos for anidados, se obtienen los valores de los pixeles procesados almacenados en memoria y se usan para generar la imagen de salida.
 ```c
     printf("Voy a generar outputImage ahora si\n");
 
-    #pragma omp parallel
-    {
-        #pragma omp for schedule(dynamic)
+
         for(int rows = 0; rows<alto; rows++){
             for(int cols = 0; cols<ancho; cols++){
                 fputc(*ptr_out_copia, outputImage);
@@ -138,7 +140,6 @@ Cuando acaba el procesamiento, continúa la sección en donde, con ayuda de dos 
                 ptr_out_copia++;
             }
         }
-    }
 ```
 Finalmente, se calcula el tiempo que tardó la función en ejecutar, y se cierra el archivo de la imagen de entrada y la de salida:
 ```c
