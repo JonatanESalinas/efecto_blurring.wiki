@@ -9,7 +9,7 @@ _Desenfocada:_
 ![rocallosas_blurring](https://user-images.githubusercontent.com/38736789/136635725-d57ede20-0a31-4a61-999e-98192eacc61b.png)
 
 * Dimensión mínima de máscara para observar el desenfoque: 3
-* Número de threads óptimo: 10
+* Número de threads óptimo: 5
 
 ![image](https://user-images.githubusercontent.com/38736789/136638586-a276c327-8beb-434b-ae75-62a32ec2086f.png)
 
@@ -24,7 +24,7 @@ _Desenfocada:_
 ![toad_blurring](https://user-images.githubusercontent.com/38736789/136635723-aef4b1ff-e1e8-41da-b643-50a3856d9e71.png)
 
 * Dimensión mínima de máscara para observar el desenfoque: 5
-* Número de threads óptimo: 25
+* Número de threads óptimo: 40
 
 ![image](https://user-images.githubusercontent.com/38736789/136638598-df34292d-e174-4162-b6b5-9c539c90ce4d.png)
 
@@ -39,7 +39,7 @@ _Desenfocada:_
 ![ford_blurring](https://user-images.githubusercontent.com/38736789/136635726-a40cd990-a851-4326-8070-7b6245f22042.png)
 
 * Dimensión mínima de máscara para observar el desenfoque: 3
-* Número de threads óptimo: 15 y 35
+* Número de threads óptimo: 5
 
 ![image](https://user-images.githubusercontent.com/38736789/136638619-6cf9f317-4b79-4c78-a8ba-3e766650390e.png)
 
@@ -54,7 +54,7 @@ _Desenfocada:_
 ![yate_blurring](https://user-images.githubusercontent.com/38736789/136635722-d80a92eb-6fe8-4b8a-bc16-43991e7fe420.png)
 
 * Dimensión mínima de máscara para observar el desenfoque: 5
-* Número de threads óptimo: 20
+* Número de threads óptimo: 45
 
 ![image](https://user-images.githubusercontent.com/38736789/136638633-3d57f222-e834-4acf-bce5-1ca1278851d3.png)
 
