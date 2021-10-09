@@ -77,7 +77,7 @@ Posteriormente, ya con los datos de la imagen de entrada guardados en escala de 
     long sumaTemp;
     int i,k,r,c;
 ```
-Ahora, comienza el verdadero procesamiento. Hay dos ciclos for anidados que simulan recorrer la imagen pixel en pixel como una cuadrícula. Si el pixel está dentro de los límites (la máscara se puede aplicar a tal pixel sin salirse) se realizará el cálculo del valor de ese pixel para la imagen de salida, es decir, con el blurring. Esto se hace con varios ciclos for y el apuntador `arriba_seguidor`. El apuntador `ptr_output_temp` es el que va indicando en qué pixel se está actualmente. En otro espacio de la memoria (a donde apunta `ptr_output_temp`), se guardarán los valores de los pixeles ya procesados:
+Ahora, comienza el verdadero procesamiento. Hay dos ciclos for anidados que simulan recorrer la imagen pixel en pixel como una cuadrícula. Si el pixel está dentro de los límites (la máscara se puede aplicar a tal pixel sin salirse) se realizará el cálculo del valor de ese pixel para la imagen de salida, es decir, con el blurring. Esto se hace con varios ciclos for y el apuntador `arriba_seguidor`. El apuntador `ptr_imagen_temp` es el que va indicando en qué pixel se está actualmente. En otro espacio de la memoria (a donde apunta `ptr_output_temp`), se guardarán los valores de los pixeles ya procesados:
 ```c
     printf("Voy a llenar output_temp\n");
     for(int row=0; row<alto; row++){
