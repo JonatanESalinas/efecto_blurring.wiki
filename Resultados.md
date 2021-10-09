@@ -11,9 +11,9 @@ _Desenfocada:_
 * Dimensión mínima de máscara para observar el desenfoque: 3
 * Número de threads óptimo: 10
 
-![image](https://user-images.githubusercontent.com/38736789/136635932-303e4d69-684f-49eb-a592-b006cd017085.png)
+![image](https://user-images.githubusercontent.com/38736789/136638586-a276c327-8beb-434b-ae75-62a32ec2086f.png)
 
-![image](https://user-images.githubusercontent.com/38736789/136635740-afa94e65-5e3d-45e1-8462-1eb6a5bd2c45.png)
+![image](https://user-images.githubusercontent.com/38736789/136638592-cdd615f2-15be-430a-b1b2-7233750518a5.png)
 
 **Imagen 2: Toad.**
 
@@ -26,9 +26,9 @@ _Desenfocada:_
 * Dimensión mínima de máscara para observar el desenfoque: 5
 * Número de threads óptimo: 25
 
-![image](https://user-images.githubusercontent.com/38736789/136635938-70f26a9e-cd93-41f0-befb-64095be4eaf8.png)
+![image](https://user-images.githubusercontent.com/38736789/136638598-df34292d-e174-4162-b6b5-9c539c90ce4d.png)
 
-![image](https://user-images.githubusercontent.com/38736789/136635749-db2ca8ea-7109-46df-8438-9b4f8859af94.png)
+![image](https://user-images.githubusercontent.com/38736789/136638605-d0d807bc-dc80-4dd1-8773-6a5f73a5bf48.png)
 
 **Imagen 3: Mustang.**
 
@@ -41,9 +41,9 @@ _Desenfocada:_
 * Dimensión mínima de máscara para observar el desenfoque: 3
 * Número de threads óptimo: 15 y 35
 
-![image](https://user-images.githubusercontent.com/38736789/136635946-c75fdf8d-30e0-4839-9a58-a14cfb05ade5.png)
+![image](https://user-images.githubusercontent.com/38736789/136638619-6cf9f317-4b79-4c78-a8ba-3e766650390e.png)
 
-![image](https://user-images.githubusercontent.com/38736789/136635755-f21182f5-077b-49ad-ad88-7bd01624b98a.png)
+![image](https://user-images.githubusercontent.com/38736789/136638625-855e9638-a3bb-42d9-82ba-11f04648269c.png)
 
 **Imagen 4: Yate.**
 
@@ -56,6 +56,6 @@ _Desenfocada:_
 * Dimensión mínima de máscara para observar el desenfoque: 5
 * Número de threads óptimo: 20
 
-![image](https://user-images.githubusercontent.com/38736789/136635952-4535ba70-eed2-4400-a76d-8f2108e7485c.png)
+![image](https://user-images.githubusercontent.com/38736789/136638633-3d57f222-e834-4acf-bce5-1ca1278851d3.png)
 
-![image](https://user-images.githubusercontent.com/38736789/136635766-75eda52d-3df8-4bfe-a5b4-3cf5ca67fdf2.png)
+![image](https://user-images.githubusercontent.com/38736789/136638636-b2574d7e-1bce-47a4-8ac9-4d0b69dbb2ca.png)
